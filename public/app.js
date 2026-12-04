@@ -285,6 +285,13 @@
         ${open ? `<div class="rk-detail">${detailHtml(b, state.sort)}</div>` : ''}
       </li>`;
     }).join('') + (none.length ? `<li class="rk-none">${TENOR_LABEL(state.sort)}暫時沒有合適息口：${none.map((x) => esc(x.b.name) + (x.blocked[state.sort] ? `（${esc(x.blocked[state.sort])}）` : '')).join('、')}</li>` : '');
+    // 一眼總結卡（MKPA 標準「重點表達」）：揀咗嘅存期
+    const top = ranked[0], tr = top && top.cells[state.sort];
+    const promoN = ranked.filter((x) => x.cells[state.sort].type === 'promo').length;
+    $('#rateKpi').innerHTML = tr ? `<div class="mk-kpi hero"><div class="mk-kpi-t">🏆 ${TENOR_LABEL(state.sort)}最高年利率</div><div class="mk-kpi-v">${pct(tr.rate)}<small>%</small></div><div class="mk-kpi-s">${esc(top.b.name)}${tr.type === 'promo' ? '・優惠' : '・牌價'}</div></div>
+      <div class="mk-kpi"><div class="mk-kpi-t">💵 到期利息約</div><div class="mk-kpi-v">${fmt(state.amount * tr.rate / 100 * days / 365, 0)}<small>${state.ccy}</small></div><div class="mk-kpi-s">存 ${state.ccy} ${fmt(state.amount)}，按最高息計</div></div>
+      <div class="mk-kpi mk-cat-7"><div class="mk-kpi-t">🏦 有合適息口</div><div class="mk-kpi-v">${ranked.length}<small>間</small></div><div class="mk-kpi-s">共比較 ${rows.length} 間銀行</div></div>
+      <div class="mk-kpi mk-cat-5"><div class="mk-kpi-t">🎁 有優惠息口</div><div class="mk-kpi-v">${promoN}<small>間</small></div><div class="mk-kpi-s">優惠通常有限期及條件</div></div>` : '';
   }
 
   // promo vs board at a glance

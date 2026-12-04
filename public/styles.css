@@ -520,8 +520,10 @@ select.rel.rel-premium { color: var(--promo); border-color: color-mix(in srgb, v
 /* 選中：白色膠囊、字用該分類文字色，色點保留分類色 */
 .mk-tab.on,.mk-tab.active,.mk-tab[aria-selected="true"],.mk-tab[aria-pressed="true"],.mk-tab[aria-current="page"]{background:#fff;color:var(--c-ink);font-weight:700}
 .mk-tab.on::before,.mk-tab.active::before,.mk-tab[aria-selected="true"]::before,.mk-tab[aria-pressed="true"]::before,.mk-tab[aria-current="page"]::before{box-shadow:none}
-/* 平板同手機（≤1023px）：分頁掣落第二行，一行過左右捲 */
-@media (max-width:1023px){.mk-header .mk-bar,.mk-header.mk-bar{flex-wrap:wrap;height:auto;min-height:0;align-content:flex-start;row-gap:8px;column-gap:10px;padding-top:10px;padding-bottom:8px}.mk-bar>.mk-title{flex:1}.mk-header .mk-bar>.mk-tabs,.mk-header.mk-bar>.mk-tabs{order:3;flex:none;width:100%;margin:0}}
+/* 觸控裝置（手機、平板）：分頁掣最少 40px 高，長者唔易撳錯 */
+@media (pointer:coarse){.mk-tab{min-height:40px;padding:8px 12px}}
+/* 平板（包括 iPad 橫向 1024px）同手機（≤1279px）：分頁掣落第二行，一行過左右捲 */
+@media (max-width:1279px){.mk-header .mk-bar,.mk-header.mk-bar{flex-wrap:wrap;height:auto;min-height:0;align-content:flex-start;row-gap:8px;column-gap:10px;padding-top:10px;padding-bottom:8px}.mk-bar>.mk-title{flex:1}.mk-header .mk-bar>.mk-tabs,.mk-header.mk-bar>.mk-tabs{order:3;flex:none;width:100%;margin:0}}
 .mk-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
 /* 分享呢個方案（同列印按鈕一樣樣式） */
 .mk-share-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--mk-brand);background:var(--mk-surface);color:var(--mk-brand-ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -534,6 +536,40 @@ select.rel.rel-premium { color: var(--promo); border-color: color-mix(in srgb, v
 .mk-print-btn>.mk-long{margin-left:-2px} /* 「列印 / 存 PDF」保留一個空格 */
 /* 手機：按鈕字縮短（「分享」「列印」） */
 @media (max-width:480px){.mk-long{display:none}.mk-print-btn,.mk-share-btn{padding:0 10px}}
+/* ---- 重點表達（2026 年 12 月）：評級標籤、一眼總結卡、表格分色 ---- */
+/* 評級標籤：只用喺「保障夠唔夠」；r0 沒有保障、r1 非常低、r2 中等、r3 相對安全、r9 未填／未確認 */
+.mk-rate{display:inline-flex;align-items:center;gap:5px;padding:2px 10px 2px 8px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap}
+.mk-rate::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.85}
+.mk-rate.r0{background:#D32F2F;color:#fff}
+.mk-rate.r1{background:#E65100;color:#fff}
+.mk-rate.r2{background:#F9B800;color:#3B2A00}
+.mk-rate.r3{background:#9BD3A0;color:#14532D}
+.mk-rate.r9{background:#E2E6E5;color:#4A5756}
+/* 唔係「保障夠唔夠」嘅結果（例如合資格／接近上限／唔合資格）：同一個膠囊樣式，用好壞語意色 */
+.mk-rate.ok{background:#00753E;color:#fff}
+.mk-rate.warn{background:#F9B800;color:#3B2A00}
+.mk-rate.bad{background:#D32F2F;color:#fff}
+.mk-rate.info{background:#E2E6E5;color:#4A5756}
+/* 一眼總結卡：放喺結果同列印版頂，3–4 張；第一張可以用 .hero（深青綠） */
+.mk-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.mk-kpi{position:relative;overflow:hidden;background:#fff;border:1px solid var(--mk-line);border-radius:12px;padding:10px 12px 11px 16px;break-inside:avoid}
+.mk-kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--mk-brand))}
+.mk-kpi-t{font-size:12px;color:var(--mk-muted)}
+.mk-kpi-v{font-family:"Barlow","Noto Sans HK",system-ui,sans-serif;font-size:28px;font-weight:700;line-height:1.15;margin-top:2px;color:var(--mk-ink)}
+.mk-kpi-v small{font-size:14px;font-weight:600;margin-left:2px}
+.mk-kpi-s{font-size:11.5px;color:var(--mk-muted);margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.mk-kpi.hero{display:block;margin:0;background:linear-gradient(135deg,var(--mk-deep),#0B7A5B);border:0}
+.mk-kpi.hero::before{display:none}
+.mk-kpi.hero .mk-kpi-t,.mk-kpi.hero .mk-kpi-s{color:#CFE7E1}
+.mk-kpi.hero .mk-kpi-v{color:#fff}
+/* 手機：兩張一行，第一張 .hero 獨佔一行 */
+@media (max-width:480px){.mk-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mk-kpi{padding:8px 10px 9px 14px}.mk-kpi-v{font-size:22px}.mk-kpis>.mk-kpi.hero{grid-column:1/-1}}
+/* 表格分色：<tr class="mk-row mk-cat-N">，第一格左邊分類色條、成行分類淺底 */
+tr.mk-row>td{background:var(--c-soft,#fff)}
+tr.mk-row>td:first-child{box-shadow:inset 5px 0 0 var(--c,var(--mk-brand))}
+/* 準備程度進度條：<div class="mk-meter"><i style="width:40%"></i></div> */
+.mk-meter{height:7px;border-radius:99px;background:#E7ECEB;overflow:hidden;min-width:60px}
+.mk-meter>i{display:block;height:100%;border-radius:99px;background:var(--c,var(--mk-brand))}
 /* ===== MKPA 統一標準 完 ===== */
 
 .top .mk-logo { width: 28px; height: 28px; border-radius: 7px; }
