@@ -627,6 +627,8 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
 :focus-visible{outline:2px solid var(--mk-brand-ink);outline-offset:2px}
 .mk-header :focus-visible,.mk-footer :focus-visible{outline-color:#fff}
 .mk-tabs :focus-visible{outline-offset:-2px} /* 分頁列會左右捲動（overflow），外框畫入面先唔會被切走 */
+/* 已選中嘅分頁掣係白色膠囊，白色外框睇唔到，改用該分頁文字色 */
+.mk-tab.on:focus-visible,.mk-tab.active:focus-visible,.mk-tab[aria-selected="true"]:focus-visible,.mk-tab[aria-pressed="true"]:focus-visible,.mk-tab[aria-current="page"]:focus-visible{outline-color:var(--c-ink)}
 /* 輸入欄、下拉選單：唔用外框，邊轉宏利綠再加一圈內邊（共 2px，喺框入面，唔算陰影） */
 :where(input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=file]),select,textarea):focus{outline:none;border-color:var(--mk-brand);box-shadow:inset 0 0 0 1px var(--mk-brand)}
 /* ===== MKPA 統一標準 完 ===== */
