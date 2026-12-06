@@ -5,7 +5,7 @@
   --surface-2: #F9FBFA;
   --ink: #1D2B2A;
   --ink-2: #5B6B6A;
-  --ink-3: #6F7F7D;
+  --ink-3: #5F6E6C;
   --line: #E3E9E7;
   --navy: #0E5E57;
   --navy-2: #0A4A44;
@@ -435,7 +435,7 @@ select.rel.rel-premium { color: var(--promo); border-color: color-mix(in srgb, v
 }
 /* ===== MKPA 統一標準（由 _standard/mkpa.css 複製，修改請先改呢份再同步到各工具）===== */
 :root{
-  --mk-brand:#00A758; --mk-brand-ink:#00753E; --mk-brand-soft:#E6F6EE; --mk-brand-line:#B4E2C8;
+  --mk-brand:#00A758; --mk-brand-fill:#008647; --mk-brand-ink:#00753E; --mk-brand-soft:#E6F6EE; --mk-brand-line:#B4E2C8;
   --mk-deep:#0E5E57; --mk-ink:#1D2B2A; --mk-muted:#5B6B6A;
   --mk-bg:#F6F9F8; --mk-surface:#FFFFFF; --mk-line:#E3E9E7;
   --mk-warn:#8A5B00; --mk-warn-soft:#FFF5DC; --mk-danger:#C62828; --mk-danger-soft:#FDECEC;
@@ -445,12 +445,12 @@ select.rel.rel-premium { color: var(--promo); border-color: color-mix(in srgb, v
   --mk-gutter:clamp(16px,3vw,32px);       /* 兩邊留白：手機 16px → 桌面 32px */
   /* 分類色盤：主色（圓點、色條、圖表）／ -ink 白底寫字 ／ -soft 淺底 */
   --mk-cat-1:#3072D4; --mk-cat-1-ink:#2A66C2; --mk-cat-1-soft:#F1F5FC;   /* 1 醫療／住院 */
-  --mk-cat-2:#D86F35; --mk-cat-2-ink:#B95924; --mk-cat-2-soft:#FCF5F1;   /* 2 人壽／身故 */
+  --mk-cat-2:#D86F35; --mk-cat-2-ink:#AC5322; --mk-cat-2-soft:#FCF5F1;   /* 2 人壽／身故 */
   --mk-cat-3:#953CB3; --mk-cat-3-ink:#953CB3; --mk-cat-3-soft:#F8F1FA;   /* 3 危疾 */
-  --mk-cat-4:#158E92; --mk-cat-4-ink:#138185; --mk-cat-4-soft:#EFF7F7;   /* 4 意外 */
+  --mk-cat-4:#158E92; --mk-cat-4-ink:#12787C; --mk-cat-4-soft:#EFF7F7;   /* 4 意外 */
   --mk-cat-5:#C29323; --mk-cat-5-ink:#85651A; --mk-cat-5-soft:#FBF7F0;   /* 5 儲蓄／退休／強積金 */
-  --mk-cat-6:#CD486B; --mk-cat-6-ink:#CB4266; --mk-cat-6-soft:#FCF2F5;   /* 6 癌症 */
-  --mk-cat-7:#6F7377; --mk-cat-7-ink:#6F7377; --mk-cat-7-soft:#F5F5F5;   /* 7 中性／其他 */
+  --mk-cat-6:#CD486B; --mk-cat-6-ink:#C5365C; --mk-cat-6-soft:#FCF2F5;   /* 6 癌症 */
+  --mk-cat-7:#6F7377; --mk-cat-7-ink:#696D70; --mk-cat-7-soft:#F5F5F5;   /* 7 中性／其他 */
   --mk-cat-8:#845C4A; --mk-cat-8-ink:#845C4A; --mk-cat-8-soft:#F6F4F2;   /* 8 後備 */
 }
 /* 分類 class：加喺元素上就用 var(--c) var(--c-ink) var(--c-soft) */
@@ -488,7 +488,7 @@ select.rel.rel-premium { color: var(--promo); border-color: color-mix(in srgb, v
 .mk-printhelp p{margin:0 0 10px}.mk-printhelp b{display:block;margin-bottom:2px;color:var(--mk-deep);font-size:15px}
 .mk-printhelp div{display:flex;gap:8px;justify-content:flex-end}
 .mk-printhelp button{font:inherit;font-weight:700;border-radius:999px;padding:7px 14px;cursor:pointer;border:1px solid var(--mk-brand);background:#fff;color:var(--mk-brand-ink)}
-.mk-printhelp .mk-printhelp-copy{background:var(--mk-brand);color:#fff}
+.mk-printhelp .mk-printhelp-copy{background:var(--mk-brand-fill);border-color:var(--mk-brand-fill);color:#fff}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .mk-no-print,.mk-print-btn,.mk-share-btn,.mk-toast,.mk-ecard-btn,.mk-home-link,.mk-printhelp{display:none!important}
@@ -541,7 +541,7 @@ select.rel.rel-premium { color: var(--promo); border-color: color-mix(in srgb, v
 .mk-rate{display:inline-flex;align-items:center;gap:5px;padding:2px 10px 2px 8px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap}
 .mk-rate::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.85}
 .mk-rate.r0{background:#D32F2F;color:#fff}
-.mk-rate.r1{background:#E65100;color:#fff}
+.mk-rate.r1{background:#CC4800;color:#fff}
 .mk-rate.r2{background:#F9B800;color:#3B2A00}
 .mk-rate.r3{background:#9BD3A0;color:#14532D}
 .mk-rate.r9{background:#E2E6E5;color:#4A5756}
