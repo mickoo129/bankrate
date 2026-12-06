@@ -253,10 +253,13 @@
         const r = cells[t.d];
         const k = `${b.id}|${t.d}`;
         const open = state.open === k;
-        if (!r) return `<td class="cell empty${open ? ' open' : ''}" data-k="${k}" tabindex="0" role="button" aria-expanded="${open}" aria-label="${esc(b.name)} ${t.label}：${blocked[t.d] ? esc(blocked[t.d]) : '你暫時沒有合適息口'}，點選查看其他選擇">—${blocked[t.d] ? `<small class="why">${esc(blocked[t.d])}</small>` : ''}</td>`;
+        if (!r) return `<td class="cell empty${open ? ' open' : ''}" data-k="${k}" tabindex="0" role="button" aria-expanded="${open}" aria-label="—${blocked[t.d] ? ' ' + esc(blocked[t.d]) : ''}，${esc(b.name)} ${t.label}${blocked[t.d] ? '' : '：你暫時沒有合適息口'}，點選查看其他選擇">—${blocked[t.d] ? `<small class="why">${esc(blocked[t.d])}</small>` : ''}</td>`;
         const isBest = r.rate === best[t.d] && best[t.d] > 0;
-        return `<td class="cell${isBest ? ' best' : ''}${open ? ' open' : ''}" data-k="${k}" tabindex="0" role="button" aria-expanded="${open}" aria-label="${esc(b.name)} ${t.label} ${pct(r.rate)}%${hasConditions(r) ? '，有條件' : ''}，點選查看詳情">
-          <span class="v">${pct(r.rate)}<small>%</small></span>${hasConditions(r) ? '<i class="dot-cond" aria-hidden="true"></i>' : ''}${kindTag(r)}${daysLeft(r) != null ? `<small class="ends">尚餘 ${daysLeft(r)} 日</small>` : ''}</td>`;
+        const kt = kindTag(r), ends = daysLeft(r) != null ? `尚餘 ${daysLeft(r)} 日` : '';
+        // 讀屏名稱以畫面上見到嘅字開頭（WCAG 2.5.3），再補銀行同存期
+        const seen = [`${pct(r.rate)}%`, kt.replace(/<[^>]+>/g, '').trim(), ends].filter(Boolean).join(' ');
+        return `<td class="cell${isBest ? ' best' : ''}${open ? ' open' : ''}" data-k="${k}" tabindex="0" role="button" aria-expanded="${open}" aria-label="${seen}，${esc(b.name)} ${t.label}${hasConditions(r) ? '，有條件' : ''}，點選查看詳情">
+          <span class="v">${pct(r.rate)}<small>%</small></span>${hasConditions(r) ? '<i class="dot-cond" aria-hidden="true"></i>' : ''}${kt}${ends ? `<small class="ends">${ends}</small>` : ''}</td>`;
       }).join('')}</tr>`);
       if (state.open && state.open.startsWith(b.id + '|')) html.push(`<tr class="detail${alt ? ' alt' : ''}"><td colspan="6">${detailHtml(b, +state.open.split('|')[1])}</td></tr>`);
     }
@@ -681,7 +684,7 @@
   function setupTabs() {
     const tabs = document.querySelectorAll('.tabs button');
     const show = (name) => {
-      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+      tabs.forEach((t) => { if (t.dataset.tab === name) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
       document.body.dataset.tab = name;
       document.querySelectorAll('.panel').forEach((p) => { p.hidden = p.id !== 'tab-' + name; });
       if (location.hash !== '#' + name) history.replaceState(null, '', location.pathname + location.search + '#' + name);
@@ -715,7 +718,7 @@
     setupPanels();
     // 分享呢個方案（MKPA 標準）：手機彈分享選單，電腦複製連結；連結包括貨幣、金額、銀行同「我的情況」，同而家所在分頁
     $('#share').onclick = () => {
-      const tab = (document.querySelector('.tabs [aria-selected="true"]') || {}).dataset?.tab || 'rates';
+      const tab = (document.querySelector('.tabs [aria-current="page"]') || {}).dataset?.tab || 'rates';
       mkShare(shareUrl().replace(/#rates$/, '#' + tab));
     };
 
