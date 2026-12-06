@@ -230,7 +230,7 @@ select.rel.rel-premium { color: var(--promo); border-color: color-mix(in srgb, v
 .me-summary { margin: 0; font-size: .86rem; color: var(--ink-2); flex: 1 1 320px; }
 .me-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .sheet { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 18px; }
-.q h3 { margin: 0 0 4px; font-size: .98rem; }
+.q h2, .q h3 { margin: 0 0 4px; font-size: .98rem; font-weight: 700; } /* 標題唔跳級：h1 下面用 h2（2026-12 Impeccable 評審）*/
 .q-help { margin: 0 0 10px; font-size: .84rem; color: var(--ink-2); max-width: 46em; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 13px; min-height: 36px; font: 500 .9rem var(--sans); cursor: pointer; }
@@ -395,7 +395,7 @@ select.rel.rel-premium { color: var(--promo); border-color: color-mix(in srgb, v
 .chip.nodata small { font-size: .72rem; margin-left: 2px; }
 
 /* promo vs board label */
-.kind { display: inline-block; font-size: .68rem; line-height: 1; padding: 3px 5px; border-radius: 4px; font-weight: 700; letter-spacing: .02em; vertical-align: middle; }
+.kind { display: inline-block; font-size: .75rem; /* 最少 12px，長者睇得清（2026-12 Impeccable 評審）*/ line-height: 1; padding: 3px 5px; border-radius: 4px; font-weight: 700; letter-spacing: .02em; vertical-align: middle; }
 .kind.promo { background: #fff1e0; color: #b45309; border: 1px solid #f6c48a; }
 .kind.board { background: #EEF3F1; color: #5b6676; border: 1px solid #D5DEDB; }
 .cmp td.cell .kind { display: block; width: max-content; margin: 4px auto 0; }
@@ -475,7 +475,7 @@ select.rel.rel-premium { color: var(--promo); border-color: color-mix(in srgb, v
 .mk-ecard-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--mk-brand-ink);color:#fff!important;font-weight:700;font-size:16px;text-decoration:none!important;white-space:nowrap}
 .mk-ecard-btn:hover{background:var(--mk-deep)}
 .mk-ecard-qr{display:none}
-.mk-copy{margin:14px 0 0;font-size:13px;color:var(--mk-muted);font-family:var(--mk-sans)}
+.mk-copy{margin:14px 0 0;font-size:13px;color:var(--mk-muted);font-family:var(--mk-sans);text-wrap:balance} /* 手機唔好剩「版權所有。」一行（2026-12 Impeccable 評審）*/
 .mk-print-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--mk-brand);background:var(--mk-surface);color:var(--mk-brand-ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
 .mk-print-btn:hover{background:var(--mk-brand-soft)}
 .mk-print-head{display:none}
