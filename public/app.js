@@ -681,7 +681,7 @@
   function setupTabs() {
     const tabs = document.querySelectorAll('.tabs button');
     const show = (name) => {
-      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+      tabs.forEach((t) => { if (t.dataset.tab === name) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
       document.body.dataset.tab = name;
       document.querySelectorAll('.panel').forEach((p) => { p.hidden = p.id !== 'tab-' + name; });
       if (location.hash !== '#' + name) history.replaceState(null, '', location.pathname + location.search + '#' + name);
@@ -715,7 +715,7 @@
     setupPanels();
     // 分享呢個方案（MKPA 標準）：手機彈分享選單，電腦複製連結；連結包括貨幣、金額、銀行同「我的情況」，同而家所在分頁
     $('#share').onclick = () => {
-      const tab = (document.querySelector('.tabs [aria-selected="true"]') || {}).dataset?.tab || 'rates';
+      const tab = (document.querySelector('.tabs [aria-current="page"]') || {}).dataset?.tab || 'rates';
       mkShare(shareUrl().replace(/#rates$/, '#' + tab));
     };
 

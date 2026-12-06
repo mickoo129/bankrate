@@ -20,11 +20,11 @@
 <header class="top mk-header">
   <div class="wrap top-in mk-bar">
     <a class="brand" href="./"><img class="mk-logo" src="favicon.svg" alt="" width="28" height="28"><span class="mk-name">定存息口通<small class="mk-sub">香港銀行定期息口及匯價比較</small></span></a>
-    <nav class="tabs mk-tabs" role="tablist" aria-label="功能">
-      <button role="tab" class="mk-tab mk-cat-1" aria-selected="true" data-tab="rates">定期比較</button>
-      <button role="tab" class="mk-tab mk-cat-2" aria-selected="false" data-tab="fx">匯價比較</button>
-      <button role="tab" class="mk-tab mk-cat-3" aria-selected="false" data-tab="fxtd">外幣定期計算</button>
-      <button role="tab" class="mk-tab mk-cat-4" aria-selected="false" data-tab="trend">息口走勢</button>
+    <nav class="tabs mk-tabs" aria-label="功能">
+      <button type="button" class="mk-tab mk-cat-1" aria-current="page" data-tab="rates">定期比較</button>
+      <button type="button" class="mk-tab mk-cat-2" data-tab="fx">匯價比較</button>
+      <button type="button" class="mk-tab mk-cat-3" data-tab="fxtd">外幣定期計算</button>
+      <button type="button" class="mk-tab mk-cat-4" data-tab="trend">息口走勢</button>
     </nav>
     <div class="top-act">
       <p class="updated" id="updated">讀取中…</p>
@@ -36,7 +36,7 @@
 <main class="wrap">
   <p class="updated-m" id="updatedM" aria-hidden="true"></p>
   <!-- 定期比較 -->
-  <section id="tab-rates" class="panel" role="tabpanel">
+  <section id="tab-rates" class="panel">
     <div class="title-row">
       <h1>定期存款息口比較</h1>
     </div>
@@ -116,7 +116,7 @@
   </section>
 
   <!-- 匯價比較 -->
-  <section id="tab-fx" class="panel" role="tabpanel" hidden>
+  <section id="tab-fx" class="panel" hidden>
     <div class="title-row"><h1>銀行電匯牌價比較</h1></div>
     <div class="filters card">
       <div class="f-row">
@@ -132,7 +132,7 @@
   </section>
 
   <!-- 外幣定期計算 -->
-  <section id="tab-fxtd" class="panel" role="tabpanel" hidden>
+  <section id="tab-fxtd" class="panel" hidden>
     <div class="title-row"><h1>外幣定期：存入後，到期可取回多少港幣？</h1></div>
     <div class="filters card">
       <div class="f-row">
@@ -148,7 +148,7 @@
   </section>
 
   <!-- 走勢 -->
-  <section id="tab-trend" class="panel" role="tabpanel" hidden>
+  <section id="tab-trend" class="panel" hidden>
     <div class="title-row"><h1>港元定期息口走勢</h1></div>
     <div class="filters card">
       <div class="f-row">
@@ -168,7 +168,7 @@
   </section>
 
   <!-- 資料來源 -->
-  <section id="tab-about" class="panel" role="tabpanel" hidden>
+  <section id="tab-about" class="panel" hidden>
     <div class="title-row"><h1>資料來源及更新狀態</h1></div>
     <div class="card prose">
       <p>系統每兩小時自動讀取各銀行公開網頁的定期存款息口表及電匯牌價，沒有人手修改。未能讀取的銀行會標示，並繼續顯示最後一次成功讀取的數據及時間。</p>
@@ -239,5 +239,11 @@ document.querySelectorAll('.mk-print-date').forEach(function(e){e.textContent=d.
 })();
 </script>
 <!-- /MKPA 列印保護 -->
+<script>/* MKPA 標準：可捲動框（闊表格等）加 tabindex／role／aria-label，等鍵盤都捲到；新加入嘅表格自動處理 */
+(function(){var SEL='.table-wrap,.table-scroll,.tbl-wrap,.cmpwrap,.mk-scroll',t=0;
+function lab(w){var e=w,h=null;while(e&&e!==document.body&&!h){var p=e.previousElementSibling;while(p&&!h){if(/^H[1-4]$/.test(p.tagName))h=p;else if(p.querySelectorAll){var q=p.querySelectorAll('h1,h2,h3,h4');if(q.length)h=q[q.length-1];}p=p.previousElementSibling;}e=e.parentElement;}
+return (h?h.textContent.replace(/\s+/g,' ').trim().slice(0,40)+'：':'')+'表格，可左右捲動';}
+function fix(){t=0;document.querySelectorAll(SEL).forEach(function(w){if(w.hasAttribute('tabindex'))return;w.tabIndex=0;w.setAttribute('role','region');if(!w.hasAttribute('aria-label'))w.setAttribute('aria-label',lab(w));});}
+fix();new MutationObserver(function(){if(!t)t=requestAnimationFrame(fix);}).observe(document.body,{childList:true,subtree:true});})();</script>
 </body>
 </html>
