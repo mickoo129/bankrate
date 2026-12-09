@@ -347,7 +347,7 @@ select.rel.rel-premium { color: var(--promo); border-color: color-mix(in srgb, v
 .how li b { font: 600 .95rem var(--num); white-space: nowrap; }
 #tdMineWrap { margin-top: 4px; }
 
-.red-note { margin: 12px 2px 0; color: var(--down); font-size: .9rem; font-weight: 500; line-height: 1.6; }
+.red-note { margin: 12px 0 0; padding: 10px 14px; background: var(--mk-warn-soft, #FFF5DC); border-left: 4px solid #D99A00; border-radius: 8px; color: var(--mk-ink, #1D2B2A); font-size: .9rem; line-height: 1.6; } /* 琥珀提示（原本用紅字，紅色係「下跌／錯誤」） */
 .chart .legend i.dash { background: repeating-linear-gradient(90deg, var(--mk-cat-7) 0 5px, transparent 5px 9px) !important; height: 2px; }
 .readout .ref { color: var(--ink-3); }
 
@@ -378,7 +378,7 @@ select.rel.rel-premium { color: var(--promo); border-color: color-mix(in srgb, v
 .facts-t th small, .facts-t td small { display: block; font-size: .75rem; color: var(--ink-2); font-weight: 400; }
 .facts-t th[scope=row] { text-align: left; font-weight: 700; white-space: nowrap; }
 .facts-t th[scope=row] i { display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; border-radius: 2px; }
-.facts-t tr.blue th i { background: var(--mk-cat-1); }
+.facts-t tr.blue th i { background: var(--mk-brand); }
 .facts-t tr.grey th i { background: repeating-linear-gradient(90deg, var(--mk-cat-7) 0 4px, transparent 4px 7px); }
 .facts-t tr.grey td b, .facts-t tr.grey th { color: var(--ink-2); font-weight: 500; }
 .facts-t tbody tr:last-child > * { border-bottom: 0; }

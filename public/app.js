@@ -571,7 +571,7 @@
   // ---------- 走勢 (HKMA monthly history) ----------
   const trend = { years: window.matchMedia('(max-width: 560px)').matches ? 10 : 20, tenor: 3, hkma: null };
   const TT = { 1: '1 個月', 3: '3 個月', 6: '6 個月', 12: '12 個月' };
-  const ym = (m) => { const [y, mo] = m.split('-'); return `${y}年${+mo}月`; };
+  const ym = (m) => { const [y, mo] = m.split('-'); return `${y} 年 ${+mo} 月`; };
   function renderTrend() {
     const el = $('#chart');
     const h = trend.hkma;
@@ -584,7 +584,7 @@
     const from = trend.years ? `${+last.slice(0, 4) - trend.years}${last.slice(4)}` : '0000';
     const pts = h.months.filter(([m]) => m > from);
     const series = [
-      { name: `銀行定期牌價 ${TT[trend.tenor]}（金管局：主要銀行平均）`, key: 'd' + trend.tenor, color: 'var(--mk-cat-1)' },
+      { name: `銀行定期牌價 ${TT[trend.tenor]}（金管局：主要銀行平均）`, key: 'd' + trend.tenor, color: 'var(--mk-brand)' },
       { name: `參考：HIBOR ${TT[trend.tenor]}（不是定期息率）`, key: 'h' + trend.tenor, color: 'var(--mk-cat-7)', dash: true },
     ].map((sr) => ({ ...sr, pts: pts.filter(([, v]) => v[sr.key] != null).map(([m, v]) => [m, v[sr.key]]) }));
     const all = series.flatMap((s) => s.pts.map((p) => p[1]));
@@ -592,7 +592,9 @@
     const lo = 0, hi = Math.max(1, Math.ceil(Math.max(...all)));
     const narrow = window.matchMedia('(max-width: 560px)').matches;
     const W = narrow ? 400 : 760, H = narrow ? 300 : 320, L = narrow ? 36 : 44, R = narrow ? 8 : 14, T = 14, B = 30;
-    const fs = narrow ? 12 : 11;
+    // 刻度字實際約 13px（標準：最細 12px）；SVG 會按闊度縮放，所以按畫面闊度反計
+    const cw = el.clientWidth || Math.min(window.innerWidth, 1320) - 64; // 分頁收埋時 clientWidth 係 0
+    const fs = 13 * W / Math.max(cw - 12, 240);
     const months = pts.map((p) => p[0]);
     const xi = (m) => months.indexOf(m);
     const x = (m) => L + xi(m) / Math.max(months.length - 1, 1) * (W - L - R);
@@ -629,18 +631,18 @@
     if (bs) {
       const pc = (v) => v.toFixed(2) + '%';
       const nr = window.matchMedia('(max-width: 560px)').matches;
-      const dm = (m) => (nr ? m.replace('-', '/') : ym(m));
+      const dm = (m) => (nr ? `${m.slice(0, 4)} 年<br>${+m.slice(5)} 月` : ym(m));
       const row = (st, label, cls) => st ? `<tr class="${cls}"><th scope="row"><i></i>${label}</th>
         <td><b>${pc(st.avg)}</b></td>
         <td><b>${pc(st.mx[1])}</b><small>${dm(st.mx[0])}</small></td>
         <td><b>${pc(st.mn[1])}</b><small>${dm(st.mn[0])}</small></td>
         <td><b>${pc(st.now[1])}</b><small>${dm(st.now[0])}</small></td></tr>` : '';
       $('#trendFacts').innerHTML = `<p class="facts-head">${TT[trend.tenor]}・${ym(bs.first)} 至 ${ym(bs.now[0])}（每月數字）</p>
-        <table class="facts-t"><thead><tr><th></th><th>期間平均</th><th>最高${nr ? '' : '<small>（該月）</small>'}</th><th>最低${nr ? '' : '<small>（該月）</small>'}</th><th>${nr ? '最近' : '最近一個月'}</th></tr></thead>
+        <table class="facts-t"><thead><tr><th></th><th>${nr ? '平均' : '期間平均'}</th><th>最高${nr ? '' : '<small>（該月）</small>'}</th><th>最低${nr ? '' : '<small>（該月）</small>'}</th><th>${nr ? '最近' : '最近一個月'}</th></tr></thead>
         <tbody>${row(bs, nr ? '牌價' : '銀行定期牌價', 'blue')}${row(hb, nr ? 'HIBOR<small>參考</small>' : 'HIBOR（只作參考）', 'grey')}</tbody></table>`;
       const span = trend.years ? `過去 ${trend.years} 年` : '1997 年以來';
       const vsAvg = bs.now[1] < bs.avg * 0.9 ? '低於' : bs.now[1] > bs.avg * 1.1 ? '高於' : '與';
-      $('#trendNote').textContent = `現時${TT[trend.tenor]}港元定期牌價是 ${pc(bs.now[1])}，${vsAvg}${span}平均（${pc(bs.avg)}）${vsAvg === '與' ? '相若' : ''}。`
+      $('#trendNote').textContent = `現時 ${TT[trend.tenor]}港元定期牌價是 ${pc(bs.now[1])}，${vsAvg}${span}平均（${pc(bs.avg)}）${vsAvg === '與' ? '相若' : ''}。`
         + `${span}，${TT[trend.tenor]}港元定期牌價最高試過 ${pc(bs.mx[1])}（${ym(bs.mx[0])}），最低只有 ${pc(bs.mn[1])}（${ym(bs.mn[0])}），最近是 ${pc(bs.now[1])}。`
         + (hb ? `同期 HIBOR 在 ${pc(hb.mn[1])} 至 ${pc(hb.mx[1])} 之間上落。` : '')
         + '息口會隨經濟環境大幅變動，高息不會一直維持。';
@@ -688,6 +690,7 @@
       tabs.forEach((t) => { if (t.dataset.tab === name) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
       document.body.dataset.tab = name;
       document.querySelectorAll('.panel').forEach((p) => { p.hidden = p.id !== 'tab-' + name; });
+      if (name === 'trend' && trend.hkma) renderTrend(); // 顯示咗先量到闊度，刻度字先準
       if (location.hash !== '#' + name) history.replaceState(null, '', location.pathname + location.search + '#' + name);
       const sel = document.querySelector(`.tabs [data-tab="${name}"]`);
       if (sel) sel.scrollIntoView({ block: 'nearest', inline: 'center' });
