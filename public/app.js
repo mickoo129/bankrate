@@ -13,10 +13,10 @@
   ];
   const CCY_NAME = Object.fromEntries(CCY.map((c) => [c.code, c.name]));
   const TENORS = [
-    { d: 7, label: '7日' }, { d: 30, label: '1個月' }, { d: 90, label: '3個月' },
-    { d: 180, label: '6個月' }, { d: 360, label: '12個月' },
+    { d: 7, label: '7 日' }, { d: 30, label: '1 個月' }, { d: 90, label: '3 個月' },
+    { d: 180, label: '6 個月' }, { d: 360, label: '12 個月' },
   ];
-  const TENOR_LABEL = (d) => (TENORS.find((t) => t.d === d) || {}).label || (d < 30 ? `${d}日` : `${Math.round(d / 30)}個月`);
+  const TENOR_LABEL = (d) => (TENORS.find((t) => t.d === d) || {}).label || (d < 30 ? `${d} 日` : `${Math.round(d / 30)} 個月`);
   const DAYS = (d) => (d === 360 ? 365 : d === 180 ? 182 : d === 90 ? 91 : d);
   const PREMIUM = /卓越|尊尚|優越|豐盛|Citigold|優先理財|財富|VIP|私人|貴賓|顯卓|至尊|理財金|高級理財|Premier|Prestige|Priority|Treasures|Wealth|Elite/i;
   const GROUP_NAME = { major: '大型銀行', mid: '本地及中資銀行', virtual: '虛擬銀行' };
@@ -90,7 +90,8 @@
     if (!iso) return '未知';
     const d = new Date(iso);
     const mins = Math.round((Date.now() - d) / 60000);
-    const local = d.toLocaleString('zh-HK', { timeZone: 'Asia/Hong_Kong', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+    const P = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Hong_Kong', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(d).map((x) => [x.type, x.value]));
+    const local = `${+P.month} 月 ${+P.day} 日 ${P.hour}:${P.minute}`;
     if (mins < 60) return `${local}（${Math.max(mins, 1)} 分鐘前）`;
     if (mins < 60 * 48) return `${local}（${Math.round(mins / 60)} 小時前）`;
     return `${local}（${Math.round(mins / 1440)} 日前）`;
@@ -219,9 +220,9 @@
   function summaryText() {
     const parts = [];
     parts.push(state.homeBank ? `資金在${esc(bankName(state.homeBank))}` : '新資金');
-    parts.push(state.accounts.length ? `已有戶口：${state.accounts.map((x) => esc(bankName(x))).join('、')}` : '全部當新客戶');
+    parts.push(state.accounts.length ? `已有戶口：${state.accounts.map((x) => esc(bankName(x))).join('、')}` : '以新客戶計');
     if (state.premium.length) parts.push(`高級理財：${state.premium.map((x) => esc(bankName(x))).join('、')}`);
-    return `按：${parts.join('・')}`;
+    return `假設：${parts.join('・')}`;
   }
 
   // ---------- 定期比較 ----------
@@ -237,7 +238,7 @@
     const sit = [state.homeBank ? `資金在${bankName(state.homeBank)}` : '新資金',
       state.accounts.length ? `已有戶口：${state.accounts.map(bankName).join('、')}` : '全部當新客戶',
       state.premium.length ? `高級理財：${state.premium.map(bankName).join('、')}` : ''].filter(Boolean).join('・');
-    $('#printMeta').textContent = `按：${sit}・${CCY_NAME[state.ccy]} ${state.ccy} ${fmt(state.amount)}・息口數據 ${timeAgo(state.data.updatedAt).split('（')[0]}・息口只供參考，以銀行公布為準`;
+    $('#printMeta').textContent = `假設：${sit}・${CCY_NAME[state.ccy]} ${state.ccy} ${fmt(state.amount)}・息口數據 ${timeAgo(state.data.updatedAt).split('（')[0]}・息口只供參考，以銀行公布為準`;
     $('#caption').innerHTML = `${esc(CCY_NAME[state.ccy])}定期・存 <b>${state.ccy} ${fmt(state.amount)}</b>・數字是你可獲得的最高年利率，已計各銀行起存額，點選可查看條件及其他選擇。`
       + (small ? `<span class="warn-line">大部分銀行定期要 HKD ${fmt(TYPICAL_MIN_HKD)} 或等值起存，金額太少可能無法辦理；起存額未有資料的息口暫不計算。</span>` : '');
 
@@ -569,7 +570,7 @@
 
   // ---------- 走勢 (HKMA monthly history) ----------
   const trend = { years: window.matchMedia('(max-width: 560px)').matches ? 10 : 20, tenor: 3, hkma: null };
-  const TT = { 1: '1個月', 3: '3個月', 6: '6個月', 12: '12個月' };
+  const TT = { 1: '1 個月', 3: '3 個月', 6: '6 個月', 12: '12 個月' };
   const ym = (m) => { const [y, mo] = m.split('-'); return `${y}年${+mo}月`; };
   function renderTrend() {
     const el = $('#chart');
@@ -731,7 +732,7 @@
 
     setupTd();
 
-    seg($('#tRange'), [{ v: 5, label: '5年' }, { v: 10, label: '10年' }, { v: 20, label: '20年' }, { v: 0, label: '全部' }], trend.years, (v) => { trend.years = v; renderTrend(); });
+    seg($('#tRange'), [{ v: 5, label: '5 年' }, { v: 10, label: '10 年' }, { v: 20, label: '20 年' }, { v: 0, label: '全部' }], trend.years, (v) => { trend.years = v; renderTrend(); });
     seg($('#tTenor'), [1, 3, 6, 12].map((m) => ({ v: m, label: TT[m] })), trend.tenor, (v) => { trend.tenor = v; renderTrend(); });
     loadHkma();
 
