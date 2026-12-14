@@ -670,6 +670,15 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
 .mk-pask-btn.on{border-color:var(--mk-brand);box-shadow:inset 0 0 0 1px var(--mk-brand);background:var(--mk-brand-soft)}
 .mk-pask-btn:hover{border-color:var(--mk-brand)}
 .mk-pask-x{display:block;margin:4px auto 0;padding:8px 16px;border:0;background:none;font:inherit;font-size:14px;color:var(--mk-muted);cursor:pointer;min-height:40px}
+/* ---- 排版（2026 年 12 月）：唔好有孤字、數字同單位唔拆開（數字同單位嘅不換行空格由 snippets.html 第 10 段「排版」script 處理）---- */
+/* 標題、細標籤：摺行時兩行差唔多長，唔會得一隻字跌落去 */
+h1,h2,h3,h4,h5,figcaption,.mk-kpi-t,.mk-kpi-s,.mk-lead,.lead,.mk-balance{text-wrap:balance}
+/* 表格格、列表、標籤（通常得一兩行）：一樣平均分行；新版 Chrome／Safari 支援，舊機照舊顯示 */
+li,dd,dt,td,th,summary,label,button{text-wrap:balance}
+/* 長段落：避免最後一行得一兩隻字（短段落由「排版」script 加 .mk-balance） */
+p,blockquote{text-wrap:pretty}
+/* 分頁掣、評級膠囊唔摺行；.mk-nb 包住一段唔想拆開嘅字（例如「HD274A（2026 年 3 月）」） */
+.mk-tab,.mk-rate,.mk-nb{white-space:nowrap}
 /* ===== MKPA 統一標準 完 ===== */
 
 .top .mk-logo { width: 28px; height: 28px; border-radius: 7px; }

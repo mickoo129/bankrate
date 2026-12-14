@@ -238,6 +238,16 @@ document.querySelectorAll('.mk-print-date').forEach(function(e){e.textContent=d.
 })();
 </script>
 <!-- /MKPA 列印保護 -->
+<!-- MKPA 排版 -->
+<script>/* MKPA 標準：數字同單位之間嘅空格（「60 歲」「2026 年 2 月 1 日」「HKD 100,000」）改做不換行空格，唔會一半喺行尾一半跌落下一行；60 字以內嘅短段落加 .mk-balance（平均分行，唔會得一隻字跌落去）；數字緊貼單位（「75歲」）會補返一個不換行空格（標準要留空格）；JS 後加嘅字自動處理 */
+(function(){var N='\u00a0',U='年月日歲倍萬億個間項次天宗人份頁號元期級組區成類種位條張隻分秒小周星',
+A=new RegExp('(\\d%?) (?=['+U+'%])','g'),D=new RegExp('(\\d)(?=['+U+'])','g'),B=/([年月]) ?(?=\d)/g,C=/(HKD|USD|RMB|CNY|HK\$|US\$|第|約|共|每|逾|滿) (?=[\d$])/g,T=/\d ?[\u4e00-\u9fff%]|[年月] ?\d|(HKD|USD|RMB|CNY|HK\$|US\$|第|約|共|每|逾|滿) [\d$]/,q=0,
+SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,CODE:1,PRE:1,NOSCRIPT:1};
+function fix(){q=0;document.querySelectorAll('p:not(.mk-balance)').forEach(function(p){if(p.textContent.trim().length<=60)p.classList.add('mk-balance');});var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
+while(n=w.nextNode()){var v=n.nodeValue;if(!T.test(v)||!n.parentNode||SKIP[n.parentNode.nodeName]||n.parentNode.isContentEditable)continue;
+var x=v.replace(A,'$1'+N).replace(D,'$1'+N).replace(B,'$1'+N).replace(C,'$1'+N);if(x!==v)n.nodeValue=x;}}
+fix();new MutationObserver(function(){if(!q)q=requestAnimationFrame(fix);}).observe(document.body,{childList:true,subtree:true,characterData:true});})();</script>
+<!-- /MKPA 排版 -->
 <script>/* MKPA 標準：可捲動框（闊表格等）加 tabindex／role／aria-label，等鍵盤都捲到；新加入嘅表格自動處理 */
 (function(){var SEL='.table-wrap,.table-scroll,.tbl-wrap,.cmpwrap,.mk-scroll',t=0;
 function lab(w){var e=w,h=null;while(e&&e!==document.body&&!h){var p=e.previousElementSibling;while(p&&!h){if(/^H[1-4]$/.test(p.tagName))h=p;else if(p.querySelectorAll){var q=p.querySelectorAll('h1,h2,h3,h4');if(q.length)h=q[q.length-1];}p=p.previousElementSibling;}e=e.parentElement;}
